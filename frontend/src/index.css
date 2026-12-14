@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #14181c;
+  --color-panel: #2c3440;
+  --color-line: #445566;
+  --color-mist: #99aabb;
+  --color-orange: #ff8000;
+  --color-green: #00e054;
+  --color-blue: #40bcf4;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise > * { animation: rise 0.5s ease both; }
+.rise > *:nth-child(2) { animation-delay: 0.12s; }
+.rise > *:nth-child(3) { animation-delay: 0.24s; }
+.rise > *:nth-child(4) { animation-delay: 0.36s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > * { animation: none; }
+}
+
+@keyframes skeleton {
+  0%, 100% { background-color: #3a4655; }
+  50% { background-color: #5a6b7e; }
+}
+.skeleton { animation: skeleton 1.3s ease-in-out infinite; }
+
+@keyframes typing {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.typing { animation: typing 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .typing { animation: none; background-color: #3a4655; }
+  .typing { background-color: transparent; }
+}
